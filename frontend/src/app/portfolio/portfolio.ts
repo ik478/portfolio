@@ -1,3 +1,4 @@
+import { environment } from '../../environments/environment';
 import {
   Component, DestroyRef, computed, effect, inject, input, signal, untracked,
 } from '@angular/core';
@@ -41,9 +42,7 @@ export class Portfolio {
   username = input.required<string>();
 
   // Ask Python for THIS person's data
-  person = httpResource<Person>(
-    () => `/api/portfolio/${encodeURIComponent(this.username())}`
-  );
+() => `${environment.apiUrl}/api/portfolio/${encodeURIComponent(this.username())}`
 
   // SAFE accessor: never throws, even when the request failed.
   // Use data() in the template instead of person.value()
@@ -119,7 +118,7 @@ export class Portfolio {
 
     this.status.set('sending');
     this.http
-      .post(`/api/portfolio/${encodeURIComponent(this.username())}/contact`, {
+      .post(`${environment.apiUrl}/api/portfolio/${encodeURIComponent(this.username())}/contact`, {
         name: nameBox.value,
         email: emailBox.value,
         message: msgBox.value,
