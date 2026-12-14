@@ -1,10 +1,10 @@
-import { environment } from '../../environments/environment';
 import {
   Component, DestroyRef, computed, effect, inject, input, signal, untracked,
 } from '@angular/core';
 import { HttpClient, httpResource, HttpErrorResponse } from '@angular/common/http';
 import { Title } from '@angular/platform-browser';
 import { Inactive } from '../inactive/inactive';
+import { environment } from '../../environments/environment';
 
 interface Stat { value: string; label: string }
 interface Skill { name: string; level: number }
@@ -42,7 +42,9 @@ export class Portfolio {
   username = input.required<string>();
 
   // Ask Python for THIS person's data
-() => `${environment.apiUrl}/api/portfolio/${encodeURIComponent(this.username())}`
+  person = httpResource<Person>(
+    () => `${environment.apiUrl}/api/portfolio/${encodeURIComponent(this.username())}`
+  );
 
   // SAFE accessor: never throws, even when the request failed.
   // Use data() in the template instead of person.value()
